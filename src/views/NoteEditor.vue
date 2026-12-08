@@ -94,7 +94,9 @@ const props = defineProps({
 const emit = defineEmits(['close', 'toast'])
 
 const isNew = computed(() => !props.note)
+// Local copy, so leaving without saving discards the edits
 const value = ref(props.note?.value ?? '')
+// Existing notes open read-only to avoid accidental edits
 const locked = ref(!isNew.value)
 const area = ref(null)
 
@@ -123,6 +125,7 @@ async function saveNew() {
   done('Note added')
 }
 
+// Saving an emptied note deletes it
 async function saveExisting() {
   if (value.value.length === 0) {
     await removeNote(props.note.id)
@@ -135,6 +138,7 @@ async function saveExisting() {
 async function toggleLock() {
   locked.value = !locked.value
   if (!locked.value) {
+    // A disabled textarea cannot take focus, wait for the DOM update
     await nextTick()
     const elm = area.value
     const end = elm.value.length

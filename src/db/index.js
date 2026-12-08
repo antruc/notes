@@ -1,6 +1,7 @@
 import Dexie from 'dexie'
 
 export const db = new Dexie('notes')
+// id is the creation timestamp (ms), so reverse id order means newest first
 db.version(1).stores({ notes: 'id' })
 
 export const getNotes = () => db.notes.orderBy('id').reverse().toArray()

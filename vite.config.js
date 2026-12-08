@@ -20,6 +20,7 @@ const csp = {
 }
 
 export default defineConfig({
+  // GitHub Pages serves the app from this subpath
   base: '/notes/',
   plugins: [vue(), csp]
 })

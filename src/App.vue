@@ -34,6 +34,7 @@ import { getNotes } from './db'
 
 const view = ref('list')
 const notes = ref([])
+// Note being edited, null means the editor creates a new one
 const current = ref(null)
 const toastMsg = ref('')
 let toastTimer

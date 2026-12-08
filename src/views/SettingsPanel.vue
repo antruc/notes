@@ -157,6 +157,7 @@ async function wipe() {
   align-items: center;
   color: var(--fg);
 }
+/* Invisible input over the icon, so clicking it opens the native file picker */
 input[type='file'] {
   opacity: 0;
   position: absolute;
